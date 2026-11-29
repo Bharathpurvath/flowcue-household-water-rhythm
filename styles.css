@@ -17,3 +17,33 @@ main{min-height:100vh;margin-left:244px}.topbar{height:76px;display:flex;align-i
 @media(max-width:390px){.flow-art{right:-76px;opacity:.58}.rhythm-copy{max-width:78%}.rhythm-copy h2{font-size:23px}.actions .quiet{font-size:8px}.sample-banner .link-button{padding:0 2px}.rhythm-foot{grid-template-columns:1fr 1fr .7fr}.rhythm-foot b{font-size:7px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
+
+/* Optional email account and cloud sync */
+[hidden]{display:none!important}
+.sync-button{min-height:44px;white-space:nowrap}
+.account-note{margin:15px 0;padding:14px;border:1px solid #88e1c233;border-radius:12px;background:#88e1c20a;color:#c9d9d0;font-size:11px;line-height:1.6}
+.account-note>b{color:var(--mint);font-size:12px}
+.account-note p{margin:6px 0 9px;color:#9db0a5}
+.account-note a{display:inline-flex;align-items:center;min-height:44px;color:var(--mint);font-weight:650}
+.account-note small{display:block;margin-top:7px;color:#9db0a5;font-size:10px;overflow-wrap:anywhere}
+.auth-form{display:grid;gap:11px}
+.auth-form .field{font-size:11px}
+.auth-form .field input{min-height:46px;font-size:14px}
+.auth-form .modal-actions{margin-top:4px}
+.auth-form .account-actions{justify-content:flex-start;flex-wrap:wrap}
+.auth-message{min-height:0;margin:0;color:var(--mint);font-size:11px;line-height:1.55}
+.auth-message:empty{display:none}
+.auth-message.is-error{color:#ffb6a1}
+.auth-links{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 10px}
+.auth-links .link-button{font-size:11px}
+.auth-links .signout{min-height:44px}
+@media(max-width:700px){
+  .topbar{height:auto;min-height:62px}
+  .private{display:none}
+  .top-right{gap:7px}
+  .sync-button{max-width:104px;padding:0 8px;font-size:8px;overflow:hidden;text-overflow:ellipsis}
+  .sync-button span{overflow:hidden;text-overflow:ellipsis}
+  .icon-button{width:44px;height:44px}
+}
+@media(max-width:390px){.topbar{padding-right:12px;padding-left:12px}.crumb{gap:6px;font-size:8px}.sync-button{max-width:88px;padding:0 6px;font-size:7px}}
+
