@@ -36,10 +36,8 @@ create policy "Users can update their own app state"
   with check ((select auth.uid()) = user_id);
 
 -- FileBuddy stores file contents in a private bucket; JSON state holds only metadata.
-insert into storage.buckets (id, name, public, file_size_limit)
-values ('filebuddy-private', 'filebuddy-private', false, 52428800)
-on conflict (id) do update
-set public = false, file_size_limit = 52428800;
+-- Create the private filebuddy-private bucket in Storage > Buckets in the dashboard.
+-- Set its file size limit to 50 MB and keep it private.
 
 -- Supabase manages RLS and grants for storage.objects. Add policies below without altering the managed table.
 
