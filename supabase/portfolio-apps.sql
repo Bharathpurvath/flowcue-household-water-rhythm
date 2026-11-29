@@ -41,8 +41,7 @@ values ('filebuddy-private', 'filebuddy-private', false, 52428800)
 on conflict (id) do update
 set public = false, file_size_limit = 52428800;
 
-alter table storage.objects enable row level security;
-grant select, insert, update, delete on storage.objects to authenticated;
+-- Supabase manages RLS and grants for storage.objects. Add policies below without altering the managed table.
 
 drop policy if exists "FileBuddy users can read their own files" on storage.objects;
 create policy "FileBuddy users can read their own files"
