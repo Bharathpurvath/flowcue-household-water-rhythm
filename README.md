@@ -36,7 +36,7 @@ FlowCue keeps working without an account. By default, records stay in the curren
 1. Create a Supabase project and open its SQL Editor.
 2. Run the SQL in `supabase/schema.sql`. The table uses row-level security so a signed-in user can read or update only that user's household row.
 3. In Supabase Authentication settings, enable email/password sign-in. Set the site URL to `https://bharathpurvath.github.io/flowcue-household-water-rhythm/` and allow that same URL as a redirect URL for email confirmation and password reset.
-4. Copy the Supabase Project URL and its public publishable key (or legacy anon key) into `supabase-config.js` as `FLOWCUE_SUPABASE_URL` and `FLOWCUE_SUPABASE_ANON_KEY`.
+4. Copy the Supabase Project URL and its public publishable key (use a legacy anon key only if that is what the project provides) into `supabase-config.js` as `FLOWCUE_SUPABASE_URL` and `FLOWCUE_SUPABASE_KEY`.
 5. Publish the updated files. The account button will then offer sign in and account creation. Email confirmation may be required, depending on the Supabase Auth setting.
 
 The project URL and publishable/anon key are designed to be used by a browser app. Never put a Supabase `service_role` or secret key in this repository. Cloud changes sync after a short pause when the browser is online; the local copy remains available if sync is unavailable. When a browser and cloud account both contain different household data, FlowCue asks which copy to keep.
